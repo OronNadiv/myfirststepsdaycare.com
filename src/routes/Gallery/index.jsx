@@ -4,14 +4,46 @@ import { Images } from 'lucide-react'
 import images from './images.json'
 import './gallery.scss'
 
-const galleryItems = images.map(({ description, index }) => {
+const galleryItems = images.map(({ description, index, width, height }) => {
   const alt = description || `My First Steps Daycare photo ${index}`
+  const thumbAlt = `Thumbnail: ${alt}`
+
   return {
     original: `/gallery/${index}.jpg`,
     thumbnail: `/gallery/thumbs/t${index}.jpg`,
     description: description || undefined,
     originalAlt: alt,
-    thumbnailAlt: `Thumbnail: ${alt}`
+    thumbnailAlt: thumbAlt,
+    originalWidth: String(width),
+    originalHeight: String(height),
+    loading: 'lazy',
+    thumbnailLoading: 'lazy',
+    renderItem: () => (
+      <picture>
+        <source srcSet={`/gallery/${index}.webp`} type='image/webp' />
+        <img
+          src={`/gallery/${index}.jpg`}
+          alt={alt}
+          width={width}
+          height={height}
+          loading='lazy'
+          decoding='async'
+          className='image-gallery-image'
+        />
+      </picture>
+    ),
+    renderThumbInner: () => (
+      <picture>
+        <source srcSet={`/gallery/thumbs/t${index}.webp`} type='image/webp' />
+        <img
+          src={`/gallery/thumbs/t${index}.jpg`}
+          alt={thumbAlt}
+          loading='lazy'
+          decoding='async'
+          className='image-gallery-thumbnail-image'
+        />
+      </picture>
+    )
   }
 })
 

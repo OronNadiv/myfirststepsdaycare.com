@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, HeartHandshake, Home, Languages, Sparkles, Utensils } from 'lucide-react'
+import { ArrowRight, HeartHandshake, Home, Images, Languages, Sparkles, Utensils } from 'lucide-react'
 import testimonials from '../Testimonials/state'
 import './home.scss'
 
@@ -58,30 +58,58 @@ const HomePage = () => {
               Contact Me
               <ArrowRight size={17} aria-hidden='true' />
             </Link>
+            <Link to='/gallery' className='btn btn-secondary'>
+              <Images size={17} aria-hidden='true' />
+              View Photo Gallery
+            </Link>
           </div>
         </div>
 
         <div className='hero-media'>
-          <div className='hero-photo-grid'>
+          <Link
+            to='/gallery'
+            className='hero-photo-grid hero-photo-link'
+            aria-label='View full photo gallery'
+          >
             <figure className='hero-photo hero-photo--main'>
-              <img
-                src='/gallery/3.jpg'
-                alt='Children watching the aquarium together at My First Steps Daycare'
-              />
+              <picture>
+                <source srcSet='/gallery/3.webp' type='image/webp' />
+                <img
+                  src='/gallery/3.jpg'
+                  alt='Children watching the aquarium together at My First Steps Daycare'
+                  width={1280}
+                  height={852}
+                  decoding='async'
+                />
+              </picture>
             </figure>
             <figure className='hero-photo hero-photo--side'>
-              <img
-                src='/gallery/2.jpg'
-                alt='Kitchen and indoor play area at My First Steps Daycare'
-              />
+              <picture>
+                <source srcSet='/gallery/2.webp' type='image/webp' />
+                <img
+                  src='/gallery/2.jpg'
+                  alt='Kitchen and indoor play area at My First Steps Daycare'
+                  width={850}
+                  height={1280}
+                  loading='lazy'
+                  decoding='async'
+                />
+              </picture>
             </figure>
             <figure className='hero-photo hero-photo--side'>
-              <img
-                src='/gallery/6.jpg'
-                alt='Bilingual children books and toys shelf'
-              />
+              <picture>
+                <source srcSet='/gallery/6.webp' type='image/webp' />
+                <img
+                  src='/gallery/6.jpg'
+                  alt='Bilingual children books and toys shelf'
+                  width={1280}
+                  height={850}
+                  loading='lazy'
+                  decoding='async'
+                />
+              </picture>
             </figure>
-          </div>
+          </Link>
         </div>
       </section>
 

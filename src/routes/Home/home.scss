@@ -48,6 +48,14 @@
   gap: 0.75rem;
 }
 
+.hero-photo-link {
+  text-decoration: none;
+
+  &:hover .hero-photo img {
+    transform: scale(1.03);
+  }
+}
+
 .hero-photo {
   margin: 0;
   overflow: hidden;
@@ -60,6 +68,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform var(--transition-fast);
   }
 }
 

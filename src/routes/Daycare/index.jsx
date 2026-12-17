@@ -77,10 +77,17 @@ const DaycarePage = () => {
           </div>
         </div>
         <figure className='overview-photo'>
-          <img
-            src='/gallery/5.jpg'
-            alt='Separate quiet nap room at My First Steps Daycare'
-          />
+          <picture>
+            <source srcSet='/gallery/5.webp' type='image/webp' />
+            <img
+              src='/gallery/5.jpg'
+              alt='Separate quiet nap room at My First Steps Daycare'
+              width={1280}
+              height={850}
+              loading='lazy'
+              decoding='async'
+            />
+          </picture>
         </figure>
       </section>
 

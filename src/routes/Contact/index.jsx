@@ -1,5 +1,9 @@
-import { Clock, ExternalLink, MapPin, Phone } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Check, Clock, Copy, ExternalLink, MapPin, Phone } from 'lucide-react'
 import './contact.scss'
+
+const PHONE_NUMBER = '(415) 564-7703'
+const ADDRESS_TEXT = '1586 41st Ave., San Francisco, CA 94122'
 
 const googleMapsUrl =
   'https://maps.google.com/maps?' +
@@ -20,6 +24,32 @@ const googleMapsEmbedUrl =
   '&iwloc=near&output=embed'
 
 const ContactPage = () => {
+  const [copiedField, setCopiedField] = useState(null)
+  const timerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        window.clearTimeout(timerRef.current)
+      }
+    }
+  }, [])
+
+  const handleCopy = async (field, value) => {
+    try {
+      await navigator.clipboard?.writeText(value)
+      setCopiedField(field)
+      if (timerRef.current) {
+        window.clearTimeout(timerRef.current)
+      }
+      timerRef.current = window.setTimeout(() => {
+        setCopiedField(null)
+      }, 2000)
+    } catch {
+      // Clipboard API unavailable
+    }
+  }
+
   return (
     <div className='contact-page'>
       <header className='page-header'>
@@ -39,8 +69,29 @@ const ContactPage = () => {
             <div className='contact-card-body'>
               <h2>Phone</h2>
               <p>
-                <span className='contact-link-large'>(415) 564-7703</span>
+                <span className='contact-link-large'>{PHONE_NUMBER}</span>
               </p>
+              <div className='contact-actions'>
+                <button
+                  type='button'
+                  className='btn btn-secondary contact-copy-btn'
+                  onClick={() => handleCopy('phone', PHONE_NUMBER)}
+                >
+                  {copiedField === 'phone'
+                    ? (
+                      <>
+                        <Check size={15} aria-hidden='true' />
+                        Copied!
+                      </>
+                      )
+                    : (
+                      <>
+                        <Copy size={15} aria-hidden='true' />
+                        Copy Phone
+                      </>
+                      )}
+                </button>
+              </div>
             </div>
           </article>
 
@@ -57,15 +108,36 @@ const ContactPage = () => {
                   San Francisco, CA, 94122
                 </a>
               </p>
-              <a
-                target='_blank'
-                rel='noopener noreferrer'
-                href={googleMapsUrl}
-                className='btn btn-secondary contact-cta'
-              >
-                Open in Google Maps
-                <ExternalLink size={15} aria-hidden='true' />
-              </a>
+              <div className='contact-actions'>
+                <a
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  href={googleMapsUrl}
+                  className='btn btn-secondary contact-cta'
+                >
+                  Open in Google Maps
+                  <ExternalLink size={15} aria-hidden='true' />
+                </a>
+                <button
+                  type='button'
+                  className='btn btn-secondary contact-copy-btn'
+                  onClick={() => handleCopy('address', ADDRESS_TEXT)}
+                >
+                  {copiedField === 'address'
+                    ? (
+                      <>
+                        <Check size={15} aria-hidden='true' />
+                        Copied!
+                      </>
+                      )
+                    : (
+                      <>
+                        <Copy size={15} aria-hidden='true' />
+                        Copy Address
+                      </>
+                      )}
+                </button>
+              </div>
             </div>
           </article>
 

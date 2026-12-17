@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { MapPin, Menu, Phone, X } from 'lucide-react'
 import classNames from 'classnames'
@@ -45,6 +45,7 @@ function BrandLogo () {
 export function PageLayout () {
   const { pathname } = useLocation()
   const [openPathname, setOpenPathname] = useState(null)
+  const headerRef = useRef(null)
   const menuOpen = openPathname === pathname
 
   const closeMenu = () => setOpenPathname(null)
@@ -57,8 +58,17 @@ export function PageLayout () {
         setOpenPathname(null)
       }
     }
+    const handlePointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setOpenPathname(null)
+      }
+    }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('pointerdown', handlePointerDown)
+    }
   }, [menuOpen])
 
   return (
@@ -67,7 +77,15 @@ export function PageLayout () {
         Skip to main content
       </a>
 
-      <header className='site-header'>
+      {menuOpen && (
+        <div
+          className='mobile-nav-backdrop'
+          aria-hidden='true'
+          onClick={closeMenu}
+        />
+      )}
+
+      <header ref={headerRef} className='site-header'>
         <div className='container header-inner'>
           <BrandLogo />
 
