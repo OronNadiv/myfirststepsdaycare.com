@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-firebase
   cancel-in-progress: false
@@ -14,13 +17,14 @@ jobs:
   deploy:
     name: Build and Deploy to Firebase
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -45,4 +49,4 @@ jobs:
             echo "::error::FIREBASE_DEPLOY_TOKEN secret is not set in GitHub repository settings."
             exit 1
           fi
-          npx --yes firebase-tools deploy --only hosting --token "$FIREBASE_DEPLOY_TOKEN" --non-interactive --force
+          npx --yes firebase-tools@15.38.1 deploy --only hosting --token "$FIREBASE_DEPLOY_TOKEN" --non-interactive --force
