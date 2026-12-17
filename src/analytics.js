@@ -1,5 +1,8 @@
 import { getApp, getApps, initializeApp } from 'firebase/app'
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
 import { getAnalytics, isSupported, logEvent } from 'firebase/analytics'
+
+const RECAPTCHA_ENTERPRISE_SITE_KEY = '6LdKXkkuAAAAADNn42mhVpYIxwxze164IFRYXuGn'
 
 const firebaseConfig = {
   apiKey: 'AIzaSyBGDCmVmHON-Nl6wNUNtccX0ZpZV3IDTg0',
@@ -13,6 +16,7 @@ const firebaseConfig = {
 }
 
 let analyticsPromise = null
+let appCheckInitialized = false
 
 export function initAnalytics () {
   if (analyticsPromise) return analyticsPromise
@@ -26,12 +30,18 @@ export function initAnalytics () {
     return Promise.resolve(null)
   }
 
-  analyticsPromise = isSupported()
-    .then((supported) => {
-      if (!supported) return null
-      const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
-      return getAnalytics(app)
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
+
+  if (!appCheckInitialized) {
+    appCheckInitialized = true
+    initializeAppCheck(app, {
+      provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_ENTERPRISE_SITE_KEY),
+      isTokenAutoRefreshEnabled: true
     })
+  }
+
+  analyticsPromise = isSupported()
+    .then((supported) => (supported ? getAnalytics(app) : null))
     .catch(() => null)
 
   return analyticsPromise
