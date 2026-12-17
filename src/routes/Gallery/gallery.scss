@@ -13,11 +13,21 @@
     overflow: hidden;
   }
 
-  .image-gallery-slide .image-gallery-image {
+  .image-gallery-content:not(.fullscreen) .image-gallery-slide .image-gallery-image {
     max-height: clamp(240px, 55vh, 520px);
     width: 100%;
     object-fit: contain;
     background-color: #1f1914;
+  }
+
+  .image-gallery-content.fullscreen {
+    border-radius: 0;
+
+    .image-gallery-slide .image-gallery-image {
+      max-height: calc(100vh - 110px);
+      width: 100%;
+      object-fit: contain;
+    }
   }
 
   .image-gallery-description {

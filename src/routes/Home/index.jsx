@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, HeartHandshake, Home, Languages, Sparkles, Utensils } from 'lucide-react'
+import testimonials from '../Testimonials/state'
 import './home.scss'
 
 const HIGHLIGHTS = [
@@ -115,7 +116,7 @@ const HomePage = () => {
           <span className='quote-author'>— Paul and Christina, Parents</span>
           <div className='quote-links'>
             <Link to='/testimonials' className='btn btn-secondary'>
-              Read All 15 Testimonials
+              Read All {testimonials.length} Testimonials
             </Link>
             <Link to='/daycare' className='btn btn-primary'>
               Explore Daily Schedule &amp; Menu

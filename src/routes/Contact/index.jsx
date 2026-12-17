@@ -16,7 +16,7 @@ const googleMapsEmbedUrl =
   '&q=1586+41st+Avenue,+San+Francisco,+CA&aq=0&oq=1586+41st+Avenue&sll=37.757257,-122.500329' +
   '&sspn=0.001221,0.002245&ie=UTF8&hq=' +
   '&hnear=1586+41st+Ave,+San+Francisco,+California+94122' +
-  '&t=m&ll=37.757212,-122.500219&spn=0.020358,0.041113&z=14' +
+  '&t=m&ll=37.7624,-122.500219&spn=0.020358,0.041113&z=14' +
   '&iwloc=near&output=embed'
 
 const ContactPage = () => {
