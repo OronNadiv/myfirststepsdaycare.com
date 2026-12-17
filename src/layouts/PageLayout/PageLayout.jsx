@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { MapPin, Menu, Phone, X } from 'lucide-react'
-import classNames from 'classnames'
 import './PageLayout.scss'
 
 const NAV_ITEMS = [
@@ -97,7 +96,7 @@ export function PageLayout () {
                     to={to}
                     end={end}
                     className={({ isActive }) =>
-                      classNames('nav-link', { 'is-active': isActive })
+                      `nav-link${isActive ? ' is-active' : ''}`
                     }
                   >
                     {label}
@@ -128,7 +127,7 @@ export function PageLayout () {
 
         <nav
           id='mobile-nav'
-          className={classNames('mobile-nav', { 'is-open': menuOpen })}
+          className={`mobile-nav${menuOpen ? ' is-open' : ''}`}
           aria-label='Mobile navigation'
           hidden={!menuOpen}
         >
@@ -141,7 +140,7 @@ export function PageLayout () {
                     end={end}
                     onClick={closeMenu}
                     className={({ isActive }) =>
-                      classNames('mobile-nav-link', { 'is-active': isActive })
+                      `mobile-nav-link${isActive ? ' is-active' : ''}`
                     }
                   >
                     {label}
