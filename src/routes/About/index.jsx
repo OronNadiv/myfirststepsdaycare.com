@@ -56,10 +56,17 @@ const AboutPage = () => {
 
         <aside className='about-aside'>
           <figure className='card about-photo-card'>
-            <img
-              src='/gallery/6.jpg'
-              alt='Children books and educational toys at My First Steps Daycare'
-            />
+            <picture>
+              <source srcSet='/gallery/6.webp' type='image/webp' />
+              <img
+                src='/gallery/6.jpg'
+                alt='Children books and educational toys at My First Steps Daycare'
+                width={1280}
+                height={850}
+                loading='lazy'
+                decoding='async'
+              />
+            </picture>
             <figcaption>
               Thoughtfully curated bilingual books, puzzles, and developmental toys for every age.
             </figcaption>

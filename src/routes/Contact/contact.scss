@@ -64,9 +64,18 @@
   font-size: 0.9rem;
 }
 
-.contact-cta {
-  align-self: flex-start;
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-top: 0.25rem;
+}
+
+.contact-cta,
+.contact-copy-btn {
+  min-height: 38px;
+  padding: 0.45rem 1rem;
+  font-size: 0.88rem;
 }
 
 .map-card {

@@ -21,6 +21,13 @@
   }
 }
 
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(44, 34, 26, 0.28);
+}
+
 .site-header {
   position: sticky;
   top: 0;

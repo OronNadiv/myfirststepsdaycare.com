@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import PageLayout from '../layouts/PageLayout/PageLayout'
 import Home from './Home'
 import About from './About'
@@ -7,12 +7,23 @@ import Daycare from './Daycare'
 import Testimonials from './Testimonials'
 import Gallery from './Gallery'
 import Contact from './Contact'
+import NotFound from './NotFound'
 
-function ScrollToTop () {
+const ROUTE_TITLES = {
+  '/': 'My First Steps Daycare — Licensed Family Daycare in San Francisco',
+  '/zoila': 'About Zoila | My First Steps Daycare',
+  '/daycare': 'The Daycare — Meals & Schedule | My First Steps Daycare',
+  '/testimonials': 'Parent Testimonials | My First Steps Daycare',
+  '/gallery': 'Photo Gallery | My First Steps Daycare',
+  '/contact': 'Contact Me | My First Steps Daycare'
+}
+
+function RouteEffects () {
   const { pathname } = useLocation()
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    document.title = ROUTE_TITLES[pathname] || 'Page Not Found | My First Steps Daycare'
   }, [pathname])
 
   return null
@@ -21,7 +32,7 @@ function ScrollToTop () {
 function AppRoutes () {
   return (
     <>
-      <ScrollToTop />
+      <RouteEffects />
       <Routes>
         <Route element={<PageLayout />}>
           <Route index element={<Home />} />
@@ -30,7 +41,7 @@ function AppRoutes () {
           <Route path="testimonials" element={<Testimonials />} />
           <Route path="gallery" element={<Gallery />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </>
