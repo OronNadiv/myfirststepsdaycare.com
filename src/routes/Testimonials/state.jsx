@@ -2,7 +2,7 @@ const State = [
   {
     short: () => (
       <p>
-        We’re writing to recommend the services of Zoila Chang and My First Steps Day Care. Our son has spend
+        We’re writing to recommend the services of Zoila Chang and My First Steps Day Care. Our son has spent
         weekdays in Zoila’s care since December 2017, and we could not be happier with our decision to enroll
         him at My First Steps.
         <br /><br />
@@ -15,7 +15,7 @@ const State = [
     ),
     long: () => (
       <p>
-        We’re writing to recommend the services of Zoila Chang and My First Steps Day Care. Our son has spend
+        We’re writing to recommend the services of Zoila Chang and My First Steps Day Care. Our son has spent
         weekdays in Zoila’s care since December 2017, and we could not be happier with our decision to enroll
         him at My First Steps.
         <br /><br />
