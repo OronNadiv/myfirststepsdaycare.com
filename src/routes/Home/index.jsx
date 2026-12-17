@@ -85,12 +85,12 @@ const HomePage = () => {
             </figure>
             <figure className='hero-photo hero-photo--side'>
               <picture>
-                <source srcSet='/gallery/2.webp' type='image/webp' />
+                <source srcSet='/gallery/4.webp' type='image/webp' />
                 <img
-                  src='/gallery/2.jpg'
-                  alt='Kitchen and indoor play area at My First Steps Daycare'
-                  width={850}
-                  height={1280}
+                  src='/gallery/4.jpg'
+                  alt='Children playing together at My First Steps Daycare'
+                  width={1280}
+                  height={857}
                   loading='lazy'
                   decoding='async'
                 />
