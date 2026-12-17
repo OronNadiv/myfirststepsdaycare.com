@@ -106,6 +106,14 @@ describe('My First Steps Daycare App', () => {
     expect(addressLinks.length).toBeGreaterThan(0)
     expect(addressLinks[0]).toHaveAttribute('href', expect.stringContaining('maps.google.com'))
 
-    expect(screen.getByTitle(/My First Steps Daycare location map/i)).toBeInTheDocument()
+    const mapIframe = screen.getByTitle(/My First Steps Daycare location map/i)
+    expect(mapIframe).toBeInTheDocument()
+    expect(mapIframe).toHaveAttribute(
+      'sandbox',
+      'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox'
+    )
+
+    const authorLink = screen.getByRole('link', { name: /Oron Nadiv/i })
+    expect(authorLink).toHaveAttribute('href', 'https://oronnadiv.com/')
   })
 })

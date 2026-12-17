@@ -207,7 +207,7 @@ export function PageLayout () {
               <a
                 target='_blank'
                 rel='noopener noreferrer'
-                href='http://oronnadiv.com/'
+                href='https://oronnadiv.com/'
               >
                 Oron Nadiv
               </a>
