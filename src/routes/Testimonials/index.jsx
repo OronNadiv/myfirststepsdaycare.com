@@ -6,18 +6,14 @@ import './testimonials.scss'
 const TestimonialsPage = () => {
   const [expandedSet, setExpandedSet] = useState(() => new Set())
 
-  const expand = (index) => {
+  const toggle = (index) => {
     setExpandedSet((prev) => {
       const next = new Set(prev)
-      next.add(index)
-      return next
-    })
-  }
-
-  const collapse = (index) => {
-    setExpandedSet((prev) => {
-      const next = new Set(prev)
-      next.delete(index)
+      if (next.has(index)) {
+        next.delete(index)
+      } else {
+        next.add(index)
+      }
       return next
     })
   }
@@ -37,7 +33,8 @@ const TestimonialsPage = () => {
 
       <div className='testimonials-list'>
         {testimonials.map((testimonial, index) => {
-          const isExpanded = expandedSet.has(index) && typeof testimonial.long === 'function'
+          const hasLong = typeof testimonial.long === 'function'
+          const isExpanded = expandedSet.has(index) && hasLong
 
           return (
             <article className='card testimonial-card' key={testimonial.author}>
@@ -45,23 +42,23 @@ const TestimonialsPage = () => {
                 &ldquo;
               </div>
 
-              <div className='testimonial-body'>
-                {isExpanded
-                  ? testimonial.long()
-                  : testimonial.short(() => expand(index))}
-
-                {isExpanded && (
-                  <div className='testimonial-collapse'>
-                    <button
-                      type='button'
-                      className='testimonial-toggle'
-                      onClick={() => collapse(index)}
-                    >
-                      Show Less
-                    </button>
-                  </div>
-                )}
+              <div className='testimonial-body' id={`testimonial-body-${index}`}>
+                {isExpanded ? testimonial.long() : testimonial.short()}
               </div>
+
+              {hasLong && (
+                <div className='testimonial-actions'>
+                  <button
+                    type='button'
+                    className='testimonial-toggle'
+                    aria-expanded={isExpanded}
+                    aria-controls={`testimonial-body-${index}`}
+                    onClick={() => toggle(index)}
+                  >
+                    {isExpanded ? 'Show Less' : 'Read Full Testimonial'}
+                  </button>
+                </div>
+              )}
 
               <footer className='testimonial-bottom'>
                 — {testimonial.author}

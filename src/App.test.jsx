@@ -63,7 +63,7 @@ describe('My First Steps Daycare App', () => {
     expect(mobileNav).toHaveAttribute('hidden')
   })
 
-  it('expands and collapses a testimonial on the Testimonials page', async () => {
+  it('expands and collapses a testimonial on the Testimonials page while preserving focus', async () => {
     const user = userEvent.setup()
     renderRoute('/testimonials')
 
@@ -71,12 +71,22 @@ describe('My First Steps Daycare App', () => {
     const readButtons = screen.getAllByRole('button', { name: /Read Full Testimonial/i })
     expect(readButtons.length).toBeGreaterThan(0)
 
-    await user.click(readButtons[0])
+    const toggleButton = readButtons[0]
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
+    expect(toggleButton).toHaveAttribute('aria-controls', 'testimonial-body-0')
 
+    await user.click(toggleButton)
+
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'true')
+    expect(toggleButton).toHaveAccessibleName('Show Less')
+    expect(toggleButton).toHaveFocus()
     expect(screen.getByText(/Our son is thriving - his naps are great/i)).toBeInTheDocument()
-    const collapseButton = screen.getByRole('button', { name: /Show Less/i })
-    await user.click(collapseButton)
 
+    await user.click(toggleButton)
+
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
+    expect(toggleButton).toHaveAccessibleName('Read Full Testimonial')
+    expect(toggleButton).toHaveFocus()
     expect(screen.queryByText(/Our son is thriving - his naps are great/i)).not.toBeInTheDocument()
   })
 

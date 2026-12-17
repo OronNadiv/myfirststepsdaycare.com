@@ -1,6 +1,6 @@
 const State = [
   {
-    short: cb => (
+    short: () => (
       <p>
         We’re writing to recommend the services of Zoila Chang and My First Steps Day Care. Our son has spend
         weekdays in Zoila’s care since December 2017, and we could not be happier with our decision to enroll
@@ -11,10 +11,6 @@ const State = [
         many hours each week. We were quickly set at ease once we came to know Zoila. She was recommended by a
         dear friend of ours, and we met several other parents at an early evening party for the children in her
         care. We could see that she had won the trust of everyone present, and we soon felt the same way.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -54,7 +50,7 @@ const State = [
     author: 'Paul and Christina (Feb 2019)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         We are so lucky to be part of Zoila’s community and to welcome us into her family. From the very beginning,
         it always felt more than just a daycare because Zoila creates such a warm and loving environment. She even
@@ -62,10 +58,6 @@ const State = [
         interaction with her tells you that she really whole heartedly care for all the children, and treats them
         like her own children. As a first time and full time working mom, I feel so blessed to know that while I
         am away, my child is in a loving and nurturing environment.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -107,7 +99,7 @@ const State = [
     author: 'Angela and Mike (Nov 2017)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         I’m so proud to be alum of My First Steps Daycare. Although our time with Zoila / Tia and Chi / Tio
         was shorter than expected (our family ending up relocating out of the Bay Area), it was a very
@@ -116,10 +108,6 @@ const State = [
         You see, Tia and Tio care deeply for your child, and treat you and your family as part of theirs.
         Zoila provides the children with tasty homemade food that is also healthy and made with organic ingredients,
         and for that reason I see my son developing a wide palette for different tastes, textures, and flavors.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -154,7 +142,7 @@ const State = [
     author: 'Heather and Harry (Nov 2017)'
   },
   {
-    short: _cb => (
+    short: () => (
       <p>
         For almost 2 years now our daughter has been in daycare at My First Steps Daycare, and we couldn’t be more
         pleased with the development and growth we’ve seen under the tutelage of Zoila. She took our daughter at an
@@ -174,7 +162,7 @@ const State = [
     author: 'Laura and Warner (Aug 2017)'
   },
   {
-    short: (cb) => (
+    short: () => (
       <p>
         Dear Prospective Parent,
         <br /><br />Congratulations on your little one!&nbsp;&nbsp;If you are meeting with Zoila, you are
@@ -189,10 +177,6 @@ const State = [
         in this beautiful city of ours) and My First Steps was our top choice.&nbsp;&nbsp;The homemade organic
         food was a total bonus.
         <br /><br />Our son has been there since...
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -236,7 +220,7 @@ const State = [
     author: 'Tristen C. (Jan 2017)'
   },
   {
-    short: (cb) => (
+    short: () => (
       <p>
         Dear Prospective Parent,
         <br /><br />This letter is to affirm our highest endorsement of Zoila (&quot;Tia&quot;) Chang as your child&apos;s
@@ -247,10 +231,6 @@ const State = [
         sometimes making it difficult to pick her up at the end of the day because she didn&#39;t want to leave.
         <br /><br />Zoila provides age-appropriate care and stimulation for infants and toddlers and helped
         immensely in...
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -290,7 +270,7 @@ const State = [
     author: 'Anu and Jennie (Oct 2016)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         The search for infant care started when I was 7 months pregnant. By San Francisco standards, this was pretty
         late and I was starting to panic. Until that point, I was more focused on reading every pre-natal book
@@ -299,10 +279,6 @@ const State = [
         immediately knew we found the right place for our daughter. Her home felt like a home-away-from-home
         and she had a gentle, confident way about her that I felt we would be partnering with a pro. This
         first foray in trusting maternal instincts was not wrong.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -335,14 +311,10 @@ const State = [
     author: 'Ky-Yen (Aug 2016)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         We looked at several child care options when we needed to find full-time care for our then-6-month-old
         son.&nbsp;&nbsp;And we were so happy when we found Zoila&apos;s daycare — it stood out in so many ways.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -376,7 +348,7 @@ const State = [
     author: 'Sara and Justin (Aug 2016)'
   },
   {
-    short: (cb) => (
+    short: () => (
       <p>
         Hello Parents,
         <br /><br />We are writing this testimonial because at one time, we were just like you...&nbsp;&nbsp;anxious
@@ -385,10 +357,6 @@ const State = [
         your
         lucky day!&nbsp;&nbsp;You have been granted the GOLDEN TICKET.&nbsp;&nbsp;Seize the moment, because you may
         never ever find a daycare provider of this caliber again.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -425,7 +393,7 @@ const State = [
     author: 'Kim and Philip (Aug 2015)'
   },
   {
-    short: _cb => (
+    short: () => (
       <p>
         Zoila has been caring for our now twenty month old daughter since she was six months old.&nbsp;&nbsp;We
         continue to be impressed with Zoila and her family.&nbsp;&nbsp;Zoila is loving, honest, dedicated, and
@@ -440,17 +408,13 @@ const State = [
     author: 'Lisa and Oron (Jun 2014)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         We were introduced to Zoila Chang&apos;s My First Steps Daycare by our close friend about 5 years
         ago.&nbsp;&nbsp;We enrolled our first son when he was three months old.&nbsp;&nbsp;He stayed there until he
         entered preschool at age three.&nbsp;&nbsp;Our experience with Zoila is very positive.&nbsp;&nbsp;Zoila is a
         very kind and caring person.&nbsp;&nbsp;She loves her kids in the daycare like her own children, without
         spoiling them.&nbsp;&nbsp;We can totally concentrate on...
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -485,16 +449,12 @@ const State = [
     author: 'L. family (Aug 2013)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         Leaving your little one in the hands of someone else is a difficult and emotional thing to do
         for parents. My daughter was 8 months old when she started under Zoila’s care, and it was
         difficult for me &amp; my wife. But Zoila and her husband run a different kind of day care:
         they welcome us as if we were part of their family, and they genuinely care about the kids.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -528,7 +488,7 @@ const State = [
     author: 'Teddy H. (July 2013)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         It is with great pleasure that I recommend My First Steps Daycare to you. Zoila Chang, the heart of this
         daycare, is truly a gem. She has a kind-hearted, patient and nurturing personality. My first child went
@@ -540,10 +500,6 @@ const State = [
         place for her where the caretaker would understand her developmental, educational, emotional and safety
         needs. I had in my mind the “perfect” place for my baby and when I walked into Zoila’s home, I knew I
         had found the place I dreamed of finding.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -584,17 +540,13 @@ const State = [
     author: 'Jenny W. (July 2013)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         My daughter Gianna attended My First Steps Daycare in 2011-2012 for a total of 13 months with Zoila
         Chang.&nbsp;&nbsp;We choose Zoila to care for our daughter because of the warm and welcoming environment she
         presented us with.&nbsp;&nbsp;I loved that she provided the children with nutritious, homemade meals that
         were
         always changing and never involved a microwave or a juice box.&nbsp;&nbsp;I liked how...
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -620,7 +572,7 @@ const State = [
     author: 'Alicia N. (Jan 2012)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         Ms. Zoila Chang, of My First Steps Daycare has my highest recommendation. My daughter began attending My
         First Steps Daycare Center in the Fall of 2009 when my daughter was around 1 ½ years old and she continued
@@ -628,10 +580,6 @@ const State = [
         as a daycare provider. Zoila is loving, patient, energetic, attentive and interested in providing a
         balanced schedule that includes plenty of outdoor play, as well as indoor activities (art, reading,
         singing and play). Any family would be very lucky to have her care for their child(ren).
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -675,7 +623,7 @@ const State = [
     author: 'Heather H. (Sep 2011)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         My daughter Natalia started going to Zoila’s (My First Steps) when she was six months old. Because my
         daughter Lucia, now in Kinder went to Zoila’s too, I felt very comfortable leaving Natalia in her care.
@@ -683,10 +631,6 @@ const State = [
         My First Steps is a very nurturing and offers a safe environment for babies and young children. The
         kids learn to follow a routine: snack time, play time, lunch time, nap time… They also learn by playing
         with each other and with the big selection of toys and books.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -709,16 +653,12 @@ const State = [
     author: 'Conchita F. (Nov 2009)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         If you want a warm home environment for your child, Zoila will provide it in spades. Our daughter is inquisitive,
         helpful, caring, and confident in part from Zoila’s three years of attention to her. We chose Zoila because she
         was invested in her work. She takes continuing education classes to stay up to date on child nutrition and
         teaching techniques. She shows consideration for all the toys she purchases. Every toy has a teaching purpose...
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -748,7 +688,7 @@ const State = [
     author: 'Thuyen and Anthony (Oct 2009)'
   },
   {
-    short: _cb => (
+    short: () => (
       <p>
         Zoila provides a loving and warm environment for the children in her in-home day care.&nbsp;&nbsp;She works
         with parents as the children go through developmental stages and she is an amazing partner in
@@ -758,7 +698,7 @@ const State = [
     author: 'Ramelle R. (Aug 2008)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         We are Mateo’s parents. He is 7 months old now and he started to stay at Zoila’s Day care since he
         was only 2 months old. I am writing this letter of recommendation for Zoila Chang, who is responsible
@@ -767,10 +707,6 @@ const State = [
         We are introduced to Zoila through another parents and they strongly recommended her. We are very
         happy with Zoila, other kids from the establishment and also how our son is doing very well at her
         place...
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -817,17 +753,13 @@ const State = [
     author: 'Carolina, Ken and Mateo (Nov 2007)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         Our daughter and son have been attending My First Steps Day Care since they were 2 months old. It was easy
         to choose between Zoila and the many other day care centers we visited because the children in her care
         were obviously so fond of her and comfortable in her care. Her suggestion of a few short visits to get Amy
         used to the changes worked out well, and it took only a few days for her to settle in. Returning to work
         after the birth of my son was far easier knowing that both children were in good hands.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -856,16 +788,12 @@ const State = [
     author: 'Susan and Darrin (Jun 2007)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         In summer 05 when my daughter Lucia was 19 months old, I was looking for a day care to take Lucia part time.
         <br /><br />
         A friend of mine at that time was taking her daughter to Zoila’s “My First Steps”, she had only good things
         to say about it.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -894,7 +822,7 @@ const State = [
     author: 'H. Family (Nov 2006)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         My son Paolo, who just turned two, has spent the past six months in the care of Zoila Chang. We have
         been very happy with the care he has received. The only reason we are changing our childcare arrangement
@@ -903,10 +831,6 @@ const State = [
         At Zoila’s house, Paolo started eating vegetables again. He had stopped when he started cutting teeth.
         He eats all kinds of veggies now! He also started drinking milk everyday with Zoila. He was a breastfed
         baby and I was never able to get him interested in cow’s milk at home. Now he asks for it!
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -937,17 +861,13 @@ const State = [
     author: 'Sondra F. (Jan 2006)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         I am recommending the usage of “My First Steps Day Care” under the supervision of Mrs. Zoila Chang. I
         feel the facility provides a very nurturing environment for children that are growing and away from home
         for the first time. Not only is the facility run by Mrs. Chang, but I feel it is a family oriented business.
         Her family also takes part in taking care of the children if they are at home. They are provided with both
         a home environment as well as educated in a pre-school setting.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -977,7 +897,7 @@ const State = [
     author: 'Geneva G. (Sep 2005)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         Our daughter is nineteen months old and has been attending Zoila Chang’s day care three days a week
         since November 2004. Besides our daughter, there are two other children in the home care situation:
@@ -987,10 +907,6 @@ const State = [
         Zoila Chang has a genuine vested interest in the well being of our daughter and the other children under
         her care. We are impressed with her caring nature, organization and professionalism. It is obvious she
         prides herself on being an excellent day care provider.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
@@ -1015,7 +931,7 @@ const State = [
     author: 'Dean and Reena (May 2005)'
   },
   {
-    short: cb => (
+    short: () => (
       <p>
         To Whom It May Concern:
         <br /><br />
@@ -1024,10 +940,6 @@ const State = [
         <br /><br />
         Ever since Mrs. Chang took care of my daughter, Julia at the age of 2 1/2 up to the age of 4 when she started
         Preschool, she has taught Julia self-discipline, independence and given us advice to help on her development.
-        <span className='testimonial-more'>
-          <br />
-          <button type='button' className='testimonial-toggle' onClick={cb}>Read Full Testimonial</button>
-        </span>
       </p>
     ),
     long: () => (
