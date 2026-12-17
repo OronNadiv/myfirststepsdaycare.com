@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import { trackPageView } from '../analytics'
 import PageLayout from '../layouts/PageLayout/PageLayout'
 import Home from './Home'
 import About from './About'
@@ -24,6 +25,7 @@ function RouteEffects () {
   useEffect(() => {
     window.scrollTo(0, 0)
     document.title = ROUTE_TITLES[pathname] || 'Page Not Found | My First Steps Daycare'
+    trackPageView(pathname)
   }, [pathname])
 
   return null
