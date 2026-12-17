@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="My First Steps Daycare, San Francisco Family Daycare, Outer Sunset Childcare" />
+    <meta
+      name="description"
+      content="My First Steps Daycare - Exceptional care in a family setting! Our My First Steps Daycare program offers quality child care for infants to school-aged children in San Francisco's Outer Sunset."
+    />
+    <meta name="robots" content="INDEX, FOLLOW, noimageindex" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>My First Steps Daycare — Licensed Family Daycare in San Francisco</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+        var firebaseScripts = [
+          '/__/firebase/7.6.1/firebase-app.js',
+          '/__/firebase/7.6.1/firebase-analytics.js',
+          '/__/firebase/init.js'
+        ];
+        firebaseScripts.reduce(function (prev, src) {
+          return prev.then(function () {
+            return new Promise(function (resolve) {
+              var s = document.createElement('script');
+              s.src = src;
+              s.onload = resolve;
+              s.onerror = resolve;
+              document.body.appendChild(s);
+            });
+          });
+        }, Promise.resolve()).then(function () {
+          if (typeof firebase !== 'undefined' && typeof firebase.analytics === 'function') {
+            firebase.analytics();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
