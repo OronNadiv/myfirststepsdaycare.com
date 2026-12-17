@@ -21,29 +21,5 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <script>
-      if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-        var firebaseScripts = [
-          '/__/firebase/7.6.1/firebase-app.js',
-          '/__/firebase/7.6.1/firebase-analytics.js',
-          '/__/firebase/init.js'
-        ];
-        firebaseScripts.reduce(function (prev, src) {
-          return prev.then(function () {
-            return new Promise(function (resolve) {
-              var s = document.createElement('script');
-              s.src = src;
-              s.onload = resolve;
-              s.onerror = resolve;
-              document.body.appendChild(s);
-            });
-          });
-        }, Promise.resolve()).then(function () {
-          if (typeof firebase !== 'undefined' && typeof firebase.analytics === 'function') {
-            firebase.analytics();
-          }
-        });
-      }
-    </script>
   </body>
 </html>
