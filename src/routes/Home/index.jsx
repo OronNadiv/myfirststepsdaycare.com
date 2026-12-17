@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, HeartHandshake, Home, Languages, Phone, Sparkles, Utensils } from 'lucide-react'
+import { ArrowRight, HeartHandshake, Home, Languages, Sparkles, Utensils } from 'lucide-react'
 import './home.scss'
 
 const HIGHLIGHTS = [
@@ -57,10 +57,6 @@ const HomePage = () => {
               Contact Me
               <ArrowRight size={17} aria-hidden='true' />
             </Link>
-            <a href='tel:415-564-7703' className='btn btn-secondary'>
-              <Phone size={17} aria-hidden='true' />
-              Call (415) 564-7703
-            </a>
           </div>
         </div>
 
