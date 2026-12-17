@@ -16,13 +16,13 @@ const AboutPage = () => {
       <div className='about-layout'>
         <article className='card about-story'>
           <p>
-            Zoila Chang is the heart and soul of My First Steps Daycare. For the past ten years, Zoila has been
+            Zoila Chang is the heart and soul of My First Steps Daycare. For over twenty years, Zoila has been
             caring for infants, toddlers, and children in her home.
           </p>
           <p>
             Zoila is originally from Lima, Peru. She met her now husband when she was thirteen years old, shortly
-            after his family emigrated from China. Zoila and her husband moved to San Francisco twenty-four years ago
-            and raised their three children here.
+            after his family emigrated from China. Zoila and her husband moved to San Francisco and raised their
+            three children here.
           </p>
 
           <div className='about-facts'>

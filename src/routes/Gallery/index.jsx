@@ -9,7 +9,7 @@ const galleryItems = images.map(({ description, index }) => {
   return {
     original: `/gallery/${index}.jpg`,
     thumbnail: `/gallery/thumbs/t${index}.jpg`,
-    description,
+    description: description || undefined,
     originalAlt: alt,
     thumbnailAlt: `Thumbnail: ${alt}`
   }
