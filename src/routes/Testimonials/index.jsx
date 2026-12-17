@@ -1,6 +1,5 @@
 import { Fragment, useState } from 'react'
 import { ChevronDown, ChevronUp, MessageSquareQuote } from 'lucide-react'
-import classNames from 'classnames'
 import testimonials from './state'
 import './testimonials.scss'
 
@@ -95,7 +94,7 @@ const TestimonialsPage = () => {
               <button
                 key={topic}
                 type='button'
-                className={classNames('topic-chip', { 'is-active': selectedTopic === topic })}
+                className={`topic-chip${selectedTopic === topic ? ' is-active' : ''}`}
                 aria-pressed={selectedTopic === topic}
                 onClick={() => selectTopic(topic)}
               >
