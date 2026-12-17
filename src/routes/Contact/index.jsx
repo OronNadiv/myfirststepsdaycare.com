@@ -39,14 +39,8 @@ const ContactPage = () => {
             <div className='contact-card-body'>
               <h2>Phone</h2>
               <p>
-                <a href='tel:415-564-7703' className='contact-link-large'>
-                  (415) 564-7703
-                </a>
+                <span className='contact-link-large'>(415) 564-7703</span>
               </p>
-              <a href='tel:415-564-7703' className='btn btn-primary contact-cta'>
-                <Phone size={16} aria-hidden='true' />
-                Call Now
-              </a>
             </div>
           </article>
 

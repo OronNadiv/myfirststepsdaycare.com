@@ -52,11 +52,7 @@
 .contact-link-large {
   font-size: 1.15rem;
   font-weight: 700;
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  color: var(--color-primary-dark);
 }
 
 .contact-hours {

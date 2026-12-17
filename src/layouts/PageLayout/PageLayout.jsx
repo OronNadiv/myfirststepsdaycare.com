@@ -90,14 +90,10 @@ export function PageLayout () {
           </nav>
 
           <div className='header-actions'>
-            <a
-              href='tel:415-564-7703'
-              className='header-phone-btn'
-              aria-label='Call My First Steps Daycare at 415-564-7703'
-            >
+            <span className='header-phone-btn'>
               <Phone size={16} aria-hidden='true' />
               <span className='header-phone-text'>(415) 564-7703</span>
-            </a>
+            </span>
 
             <button
               type='button'
@@ -135,13 +131,6 @@ export function PageLayout () {
                 </li>
               ))}
             </ul>
-            <a
-              href='tel:415-564-7703'
-              className='btn btn-primary mobile-call-cta'
-            >
-              <Phone size={18} aria-hidden='true' />
-              Call (415) 564-7703
-            </a>
           </div>
         </nav>
       </header>
@@ -189,10 +178,10 @@ export function PageLayout () {
             <div className='footer-contact'>
               <p className='footer-heading'>Visit &amp; Call</p>
               <p>
-                <a href='tel:415-564-7703' className='footer-contact-row'>
+                <span className='footer-contact-row'>
                   <Phone size={15} aria-hidden='true' />
                   (415) 564-7703
-                </a>
+                </span>
               </p>
               <p>
                 <a

@@ -82,12 +82,11 @@ describe('My First Steps Daycare App', () => {
     expect(screen.getAllByAltText(firstAlt).length).toBeGreaterThan(0)
   })
 
-  it('renders Contact page with phone link, address link, and map iframe', () => {
-    renderRoute('/contact')
+  it('renders Contact page with phone number, address link, and map iframe without tel: links', () => {
+    const { container } = renderRoute('/contact')
 
-    const phoneLinks = screen.getAllByRole('link', { name: '(415) 564-7703' })
-    expect(phoneLinks.length).toBeGreaterThan(0)
-    expect(phoneLinks[0]).toHaveAttribute('href', 'tel:415-564-7703')
+    expect(screen.getAllByText('(415) 564-7703').length).toBeGreaterThan(0)
+    expect(container.querySelectorAll('a[href^="tel:"]')).toHaveLength(0)
 
     const addressLinks = screen.getAllByRole('link', { name: /1586 41st Ave\./i })
     expect(addressLinks.length).toBeGreaterThan(0)
