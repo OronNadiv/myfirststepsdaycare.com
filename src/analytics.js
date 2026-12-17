@@ -1,35 +1,46 @@
-const FIREBASE_SCRIPTS = [
-  '/__/firebase/13.5.1/firebase-app-compat.js',
-  '/__/firebase/13.5.1/firebase-analytics-compat.js',
-  '/__/firebase/init.js'
-]
+import { getApp, getApps, initializeApp } from 'firebase/app'
+import { getAnalytics, isSupported, logEvent } from 'firebase/analytics'
 
-function loadScript (src) {
-  return new Promise((resolve) => {
-    const script = document.createElement('script')
-    script.src = src
-    script.onload = resolve
-    script.onerror = resolve
-    document.body.appendChild(script)
-  })
+const firebaseConfig = {
+  apiKey: 'AIzaSyBGDCmVmHON-Nl6wNUNtccX0ZpZV3IDTg0',
+  authDomain: 'my-first-steps-daycare.firebaseapp.com',
+  databaseURL: 'https://my-first-steps-daycare.firebaseio.com',
+  projectId: 'my-first-steps-daycare',
+  storageBucket: 'my-first-steps-daycare.appspot.com',
+  messagingSenderId: '334391913042',
+  appId: '1:334391913042:web:37f27cb788c375859dcd8b',
+  measurementId: 'G-78R999VFH8'
 }
 
+let analyticsPromise = null
+
 export function initAnalytics () {
+  if (analyticsPromise) return analyticsPromise
+
   if (typeof window === 'undefined' || import.meta.env.MODE === 'test') {
-    return
+    return Promise.resolve(null)
   }
 
   const { hostname } = window.location
   if (hostname === 'localhost' || hostname === '127.0.0.1') {
-    return
+    return Promise.resolve(null)
   }
 
-  FIREBASE_SCRIPTS.reduce(
-    (chain, src) => chain.then(() => loadScript(src)),
-    Promise.resolve()
-  ).then(() => {
-    if (typeof window.firebase !== 'undefined' && typeof window.firebase.analytics === 'function') {
-      window.firebase.analytics()
+  analyticsPromise = isSupported()
+    .then((supported) => {
+      if (!supported) return null
+      const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
+      return getAnalytics(app)
+    })
+    .catch(() => null)
+
+  return analyticsPromise
+}
+
+export function trackPageView (pagePath) {
+  initAnalytics().then((analytics) => {
+    if (analytics) {
+      logEvent(analytics, 'page_view', { page_path: pagePath })
     }
   })
 }
