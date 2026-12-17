@@ -1,14 +1,232 @@
 .daycare-page {
-  ul.ticklist {
-    padding: 0 0 0 15px;
-    /*indent whole list*/
-    li {
-      list-style: none;
-      background: url(../../images/icon_tick.gif) no-repeat left top;
-      margin: 0 0 10px 0;
-      padding: 0 0 0 25px;
-      line-height: normal;
-    }
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.daycare-overview {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.overview-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.72;
+  }
+}
+
+.space-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.space-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-soft);
+  color: var(--color-text);
+  font-size: 0.84rem;
+  font-weight: 600;
+
+  svg {
+    color: var(--color-primary);
+  }
+}
+
+.overview-photo {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+.daycare-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+
+  h2 {
+    margin-bottom: 0.35rem;
   }
 
+  p {
+    margin: 0;
+    max-width: 65ch;
+  }
+}
+
+.section-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.section-icon--sage {
+  background-color: var(--color-sage-soft);
+  color: #3f662f;
+}
+
+.section-icon--teal {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.section-icon--honey {
+  background-color: var(--color-honey-soft);
+  color: #965910;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.meal-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  h3 {
+    color: var(--color-primary-dark);
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+.tick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+
+    svg {
+      color: var(--color-sage);
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+  }
+}
+
+.schedule-card {
+  padding: 0.5rem clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.schedule-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.schedule-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.schedule-time {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.schedule-activity {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.reunion-card {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  background: linear-gradient(135deg, #fffdf9 0%, #fdf3e3 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  h2 {
+    margin-bottom: 0.4rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .schedule-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .schedule-time {
+    min-width: 150px;
+    justify-content: center;
+  }
+
+  .reunion-card {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 860px) {
+  .daycare-overview {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+
+  .meal-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
 }

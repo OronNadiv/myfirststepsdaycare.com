@@ -1,0 +1,45 @@
+import ImageGallery from 'react-image-gallery'
+import 'react-image-gallery/styles/image-gallery.css'
+import { Images } from 'lucide-react'
+import images from './images.json'
+import './gallery.scss'
+
+const galleryItems = images.map(({ description, index }) => {
+  const alt = description || `My First Steps Daycare photo ${index}`
+  return {
+    original: `/gallery/${index}.jpg`,
+    thumbnail: `/gallery/thumbs/t${index}.jpg`,
+    description,
+    originalAlt: alt,
+    thumbnailAlt: `Thumbnail: ${alt}`
+  }
+})
+
+const GalleryPage = () => {
+  return (
+    <div className='gallery-page'>
+      <header className='page-header'>
+        <span className='badge badge--honey'>
+          <Images size={14} aria-hidden='true' />
+          Inside Our Home &amp; Backyard
+        </span>
+        <h1>Photo Gallery</h1>
+        <p className='page-subtitle'>
+          Take a peek inside our play areas, kitchen, nap room, and sunny Outer Sunset backyard.
+        </p>
+      </header>
+
+      <div className='card gallery-frame'>
+        <ImageGallery
+          items={galleryItems}
+          showPlayButton={false}
+          showFullscreenButton
+          showIndex
+          lazyLoad
+        />
+      </div>
+    </div>
+  )
+}
+
+export default GalleryPage
