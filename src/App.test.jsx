@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 import AppRoutes from './routes'
 import galleryImages from './routes/Gallery/images.json'
+import testimonials from './routes/Testimonials/state'
 
 function renderRoute (initialEntry = '/') {
   return render(
@@ -18,6 +19,9 @@ describe('My First Steps Daycare App', () => {
     render(<App />)
     expect(
       screen.getByRole('heading', { name: /Welcome to My First Steps Daycare/i })
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: new RegExp(`Read All ${testimonials.length} Testimonials`, 'i') })
     ).toBeInTheDocument()
   })
 

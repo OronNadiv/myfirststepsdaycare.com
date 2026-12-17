@@ -90,9 +90,9 @@ export function PageLayout () {
           </nav>
 
           <div className='header-actions'>
-            <span className='header-phone-btn'>
-              <Phone size={16} aria-hidden='true' />
-              <span className='header-phone-text'>(415) 564-7703</span>
+            <span className='header-phone-info'>
+              <Phone size={15} aria-hidden='true' />
+              <span>(415) 564-7703</span>
             </span>
 
             <button
@@ -131,6 +131,10 @@ export function PageLayout () {
                 </li>
               ))}
             </ul>
+            <p className='mobile-phone-info'>
+              <Phone size={16} aria-hidden='true' />
+              <span>(415) 564-7703</span>
+            </p>
           </div>
         </nav>
       </header>
